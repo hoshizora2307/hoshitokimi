@@ -3,80 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DAICHI Stargazing OS</title>
+    <title>DAICHI_STAR_GUIDE_OS</title>
     <style>
+        :root {
+            --glow-color: #00ff41;
+            --aldebaran-color: #ff8c00;
+            --arcturus-color: #ffcc33;
+        }
         body {
             margin: 0;
             overflow: hidden;
             background-color: #000;
-            font-family: 'Courier New', Courier, monospace;
-            color: #00ff41;
+            font-family: 'Share Tech Mono', 'Courier New', monospace;
+            color: var(--glow-color);
         }
+        canvas { display: block; }
 
-        canvas {
-            display: block;
-        }
-
-        #overlay {
+        #container {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            text-align: center;
-            background: rgba(0, 0, 0, 0.85);
+            width: 90%;
+            max-width: 600px;
+            background: rgba(0, 10, 0, 0.9);
+            border: 1px solid var(--glow-color);
             padding: 20px;
-            border: 1px solid #00ff41;
-            box-shadow: 0 0 15px #00ff41;
-            width: 85%;
-            max-width: 450px;
-            pointer-events: none;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            max-height: 80vh;
+            overflow-y: auto;
         }
 
         h1 {
-            font-size: 1.2rem;
-            letter-spacing: 2px;
-            margin: 0 0 10px 0;
-            border-bottom: 1px solid #00ff41;
-            padding-bottom: 5px;
+            font-size: 1.4rem;
+            text-align: center;
+            border-bottom: 2px solid var(--glow-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+            text-transform: uppercase;
         }
 
-        .status {
-            text-align: left;
+        .analysis-box {
             font-size: 0.85rem;
-            line-height: 1.6;
+            line-height: 1.4;
+            margin-top: 15px;
         }
 
-        .highlight {
-            color: #fff;
-            text-shadow: 0 0 5px #00ff41;
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.8rem;
         }
+        th, td {
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            padding: 8px;
+            text-align: left;
+        }
+        .val-ald { color: var(--aldebaran-color); }
+        .val-arc { color: var(--arcturus-color); }
 
-        .blink {
-            animation: blinker 1s linear infinite;
-        }
+        .terminal-cmd { color: #fff; margin-bottom: 10px; display: block; }
+        .blink { animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
 
-        @keyframes blinker {
-            50% { opacity: 0; }
-        }
+        /* スクロールバーのカスタマイズ */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: var(--glow-color); }
     </style>
 </head>
 <body>
 
 <canvas id="matrix"></canvas>
 
-<div id="overlay">
-    <h1>だいちが案内する星空ガイド</h1>
-    <div class="status">
-        <p>> <span class="blink">●</span> SYSTEM_READY: 春の星空モード</p>
-        <p>> TARGET_OBJECTS:</p>
-        <ul>
-            <li>北斗七星 (Ursa Major) - <span class="highlight">天高く上昇中</span></li>
-            <li>しし座 (Leo) - <span class="highlight">レグルス捕捉</span></li>
-            <li>春の大曲線 - <span class="highlight">アークトゥルスへ接続</span></li>
-            <li>乙女座 (Virgo) - <span class="highlight">スピカ同期完了</span></li>
-        </ul>
-        <p>> MESSAGE: 季節の変わり目、冬のダイヤモンドが西に沈み、春の宝石たちが主役を交代します。</p>
-        <p>> LOG: Observation initiated by DAICHI...</p>
+<div id="container">
+    <h1>だいちが案内する星空ガイド v1.0.4</h1>
+    
+    <div class="analysis-box">
+        <span class="terminal-cmd">> scanning_sector: WEST_TO_EAST...</span>
+        <p>冬から春への遷移（Season Transfer）を確認。現在、2つの「琥珀色の巨星」が対照的な位置にパケット配置されています。</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Aldebaran (冬)</th>
+                    <th>Arcturus (春)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Status</td>
+                    <td class="val-ald">沈みゆく王者</td>
+                    <td class="val-arc">昇りゆく女王</td>
+                </tr>
+                <tr>
+                    <td>Distance</td>
+                    <td>65 ly</td>
+                    <td>37 ly</td>
+                </tr>
+                <tr>
+                    <td>Velocity</td>
+                    <td>Normal</td>
+                    <td class="val-arc">High-Speed</td>
+                </tr>
+                <tr>
+                    <td>Color Index</td>
+                    <td class="val-ald">Deep Orange</td>
+                    <td class="val-arc">Golden Orange</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <span class="terminal-cmd">> daichi_commentary:</span>
+        <p>「アルデバランが好き」という感覚、物理的にも理解できます。あの深い橙色は、星が成熟した証。でも、今昇ってきたアルクトゥルスを見てください。あちらは秒速120kmで銀河を駆け抜けるハイスピードな星。色は似ていても、その『生き様（軌道）』が全く違うのが面白いところです。</p>
+        
+        <p class="blink">_ SYSTEM_LISTENING...</p>
     </div>
 </div>
 
@@ -87,33 +129,25 @@
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    // 星空をイメージした青緑色の文字
-    const letters = "0101010101010101010101010101010101010101*+.-/<>{}";
-    const fontSize = 14;
+    const katakana = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789";
+    const fontSize = 16;
     const columns = canvas.width / fontSize;
-
-    const drops = [];
-    for (let x = 0; x < columns; x++) {
-        drops[x] = 1;
-    }
+    const drops = Array(Math.floor(columns)).fill(1);
 
     function draw() {
-        // 背景を薄く塗りつぶして残像を作る
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+        ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.fillStyle = '#003311'; // 暗めの緑（星空の奥行き）
-        ctx.font = fontSize + 'px monospace';
+        ctx.font = fontSize + "px monospace";
 
         for (let i = 0; i < drops.length; i++) {
-            const text = letters.charAt(Math.floor(Math.random() * letters.length));
+            const text = katakana.charAt(Math.floor(Math.random() * katakana.length));
             
-            // たまに白く光る文字（星）を混ぜる
-            if(Math.random() > 0.98) {
-                ctx.fillStyle = '#ffffff';
-            } else {
-                ctx.fillStyle = '#00ff41';
-            }
+            // アルデバランとアルクトゥルスの色をたまに混ぜる
+            const rand = Math.random();
+            if (rand > 0.98) ctx.fillStyle = "#ff8c00"; 
+            else if (rand > 0.96) ctx.fillStyle = "#ffcc33";
+            else ctx.fillStyle = "#00ff41";
 
             ctx.fillText(text, i * fontSize, drops[i] * fontSize);
 
@@ -124,12 +158,12 @@
         }
     }
 
-    setInterval(draw, 33);
+    setInterval(draw, 35);
 
-    window.onresize = () => {
+    window.addEventListener('resize', () => {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-    };
+    });
 </script>
 
 </body>
