@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAICHI Stargazing OS</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #000;
+            font-family: 'Courier New', Courier, monospace;
+            color: #00ff41;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        #overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 20px;
+            border: 1px solid #00ff41;
+            box-shadow: 0 0 15px #00ff41;
+            width: 85%;
+            max-width: 450px;
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin: 0 0 10px 0;
+            border-bottom: 1px solid #00ff41;
+            padding-bottom: 5px;
+        }
+
+        .status {
+            text-align: left;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #fff;
+            text-shadow: 0 0 5px #00ff41;
+        }
+
+        .blink {
+            animation: blinker 1s linear infinite;
+        }
+
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div id="overlay">
+    <h1>だいちが案内する星空ガイド</h1>
+    <div class="status">
+        <p>> <span class="blink">●</span> SYSTEM_READY: 春の星空モード</p>
+        <p>> TARGET_OBJECTS:</p>
+        <ul>
+            <li>北斗七星 (Ursa Major) - <span class="highlight">天高く上昇中</span></li>
+            <li>しし座 (Leo) - <span class="highlight">レグルス捕捉</span></li>
+            <li>春の大曲線 - <span class="highlight">アークトゥルスへ接続</span></li>
+            <li>乙女座 (Virgo) - <span class="highlight">スピカ同期完了</span></li>
+        </ul>
+        <p>> MESSAGE: 季節の変わり目、冬のダイヤモンドが西に沈み、春の宝石たちが主役を交代します。</p>
+        <p>> LOG: Observation initiated by DAICHI...</p>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    // 星空をイメージした青緑色の文字
+    const letters = "0101010101010101010101010101010101010101*+.-/<>{}";
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+
+    const drops = [];
+    for (let x = 0; x < columns; x++) {
+        drops[x] = 1;
+    }
+
+    function draw() {
+        // 背景を薄く塗りつぶして残像を作る
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#003311'; // 暗めの緑（星空の奥行き）
+        ctx.font = fontSize + 'px monospace';
+
+        for (let i = 0; i < drops.length; i++) {
+            const text = letters.charAt(Math.floor(Math.random() * letters.length));
+            
+            // たまに白く光る文字（星）を混ぜる
+            if(Math.random() > 0.98) {
+                ctx.fillStyle = '#ffffff';
+            } else {
+                ctx.fillStyle = '#00ff41';
+            }
+
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+            drops[i]++;
+        }
+    }
+
+    setInterval(draw, 33);
+
+    window.onresize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    };
+</script>
+
+</body>
+</html>
